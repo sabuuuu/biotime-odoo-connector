@@ -5,7 +5,7 @@ from unittest import mock
 from datetime import date, datetime
 
 # Fixed settings so the tests do not depend on the local .env
-os.environ.update({"BIOTIME_TZ": "Africa/Algiers", "DUPLICATE_MINUTES": "2", "PAUSE_WINDOW": "11:30-15:00",
+os.environ.update({"BIOTIME_TZ": "Africa/Algiers", "DUPLICATE_MINUTES": "2", "PAUSE_WINDOW": "11:00-15:00",
                    "DEDUCT_OUTINGS": "0", "OUTING_TOLERANCE_MINUTES": "10", "DEFAULT_CHECKOUT_TIME": "18:00",
                    "TERMINALS_IGNORE": "DOOR", "TERMINAL_RULES_SINCE": "", "WORK_DAYS": "0,1,2,3",
                    "CLOCK_OFFSETS": "2026-10-05 00:00|2026-10-05 07:00|120; 2026-10-05 07:00|2026-10-05 07:30|60"})

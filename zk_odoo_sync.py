@@ -52,7 +52,7 @@ ODOO_COMPANY = os.environ.get("ODOO_COMPANY", "").strip()
 LOCAL_TZ = ZoneInfo(os.environ.get("BIOTIME_TZ", "Europe/Paris"))
 DUPLICATE_MINUTES = float(os.environ.get("DUPLICATE_MINUTES", "2"))
 # The pause is the longest outing starting within this window; other outings are "sorties"
-PAUSE_WINDOW = os.environ.get("PAUSE_WINDOW", "11:30-15:00")
+PAUSE_WINDOW = os.environ.get("PAUSE_WINDOW", "11:00-15:00")
 # Short breaks (outings other than the lunch pause), totalled in minutes per window
 MORNING_BREAK_WINDOW = os.environ.get("MORNING_BREAK_WINDOW", "08:00-11:30")
 AFTERNOON_BREAK_WINDOW = os.environ.get("AFTERNOON_BREAK_WINDOW", "15:00-18:00")
@@ -254,6 +254,8 @@ def _hours(start, end):
 
 
 DOOR_ARRIVAL_GAP = timedelta(minutes=30)
+# Door passed before this time with no inside punch until then: inside arrival forgotten
+DOOR_ARRIVAL_BEFORE = dtime(11, 30)
 
 
 def build_day(punches, closed, door_punches=(), pro=False, forced_pause=None, door_arrival=True,
@@ -283,9 +285,9 @@ def build_day(punches, closed, door_punches=(), pro=False, forced_pause=None, do
                 "hours": 0.0, "overtime": 0.0, "detail": "", "anomaly": DOOR_ONLY_MSG.format(f"{first:%H:%M}")}
 
     anomalies = []
-    # Door passed in the morning, nothing inside before the pause window: inside arrival forgotten
+    # Door passed in the morning, nothing inside before 11:30: inside arrival forgotten
     first_door = min(door_punches, default=None)
-    if door_arrival and first_door and first_door.time() < PAUSE_START <= kept[0].time() \
+    if door_arrival and first_door and first_door.time() < DOOR_ARRIVAL_BEFORE <= kept[0].time() \
             and kept[0] - first_door > DOOR_ARRIVAL_GAP:
         kept.insert(0, first_door)
         anomalies.append(f"arrivée non pointée à l'intérieur : porte {first_door:%H:%M} retenue")
